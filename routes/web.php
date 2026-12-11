@@ -1,18 +1,43 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\MyProfileController;
+use App\Http\Controllers\PositionController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
-
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
 });
+
+Route::get('/dashboard', DashboardController::class)
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    // Breeze account settings
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Modul HR: Master Departemen, Master Jabatan, dan Data Pegawai
+    Route::middleware('role:hr')->group(function () {
+        Route::resource('departments', DepartmentController::class)->except(['show']);
+        Route::resource('positions', PositionController::class)->except(['show']);
+        Route::resource('employees', EmployeeController::class);
+    });
+
+    // Modul Pegawai & Manajer: Profil Saya (dilindungi EmployeePolicy)
+    Route::middleware('role:employee,manager')->prefix('my-profile')->name('my-profile.')->group(function () {
+        Route::get('/', [MyProfileController::class, 'index'])->name('index');
+        Route::get('/{employee}', [MyProfileController::class, 'show'])->name('show');
+        Route::get('/{employee}/edit', [MyProfileController::class, 'edit'])->name('edit');
+        Route::put('/{employee}', [MyProfileController::class, 'update'])->name('update');
+    });
+});
+
+require __DIR__.'/auth.php';
