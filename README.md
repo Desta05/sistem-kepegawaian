@@ -1,66 +1,143 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIMPEG — Sistem Informasi Kepegawaian
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **Sistem Informasi Kepegawaian (SIMPEG)** berbasis **Laravel 10** yang dirancang dengan arsitektur multi-role, manajemen data personalia, alur transaksi evaluasi kinerja berjenjang, serta pelaporan rekapitulasi yang dapat diunduh dalam format PDF.
 
-## About Laravel
+Repositori GitHub: https://github.com/Desta05/sistem-kepegawaian
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Pembagian Tugas & Modul (Full-Stack per Modul)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Setiap anggota tim mengerjakan alur penuh (**Route → Controller → Form Request → Policy/Service → Model → Blade View**) pada modul masing-masing melalui branch terpisah yang digabungkan ke `main` melalui Pull Request:
 
-## Learning Laravel
+| Anggota | Branch | Modul yang Dikerjakan |
+| :--- | :--- | :--- |
+| **Desta Mufrianto** | `desta` | Autentikasi Laravel Breeze (3 role), `RoleMiddleware`, `EmployeePolicy`, Master Departemen (CRUD), Master Jabatan (CRUD), Manajemen Data Pegawai (CRUD + `DB::transaction()` + Upload Foto & File SK), Halaman Profil Saya (Employee & Manager), Dashboard Ringkasan per Role, dan Desain UI & Animasi |
+| **Vinia** | `vinia` | Master Kriteria Evaluasi (CRUD), Transaksi Evaluasi Kinerja Berjenjang (Pengajuan → Penilaian/Revisi Manajer → Verifikasi HR), `EvaluationService` (perhitungan skor berbobot & grade), `PerformanceEvaluationPolicy`, Soft Deletes & Restore Arsip Evaluasi, serta Laporan Rekapitulasi (Filter Tanggal & Status + Export PDF) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Fitur Utama
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Multi-Role & Hak Akses
+- **HR (`hr`):**
+  - Dashboard statistik pegawai, departemen, jabatan, akses cepat departemen, dan daftar pegawai terbaru.
+  - CRUD Master Departemen, Master Jabatan, dan Data Pegawai (termasuk pembuatan akun login + upload foto profil & dokumen SK).
+  - CRUD Master Kriteria Evaluasi Kinerja beserta bobot nilai.
+  - Verifikasi akhir evaluasi kinerja (Setujui / Tolak), serta arsip & pemulihan data evaluasi (*Soft Deletes*).
+  - Laporan rekapitulasi evaluasi seluruh departemen + Export PDF.
+- **Manajer (`manager`):**
+  - Dashboard ringkasan profil kepegawaian.
+  - Melihat & memperbarui data pribadi (telepon, alamat, foto) pada halaman **Profil Saya**.
+  - Menilai pengajuan evaluasi kinerja pegawai di departemen yang sama atau mengembalikan untuk revisi.
+  - Laporan rekapitulasi evaluasi departemen sendiri + Export PDF.
+- **Pegawai (`employee`):**
+  - Dashboard ringkasan profil kepegawaian.
+  - Melihat & memperbarui data pribadi pada halaman **Profil Saya**.
+  - Mengajukan evaluasi kinerja mandiri (*self-assessment*) beserta unggahan dokumen bukti kerja, serta merevisi pengajuan jika diminta oleh Manajer.
 
-## Laravel Sponsors
+### 2. Alur Transaksi Evaluasi Kinerja Berjenjang
+`Diajukan (submitted)` → `Dinilai Manajer (reviewed)` atau `Perlu Revisi (revision)` → `Disetujui HR (approved)` / `Ditolak HR (rejected)`
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## Standar Teknis Laravel yang Diterapkan
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- **7 Tabel Berelasi (Migrations & Seeders):** `users`, `departments`, `positions`, `employees`, `evaluation_criteria`, `performance_evaluations`, dan tabel pivot `evaluation_scores` (mencakup relasi **One-to-Many** dan **Many-to-Many**).
+- **Eager Loading (`with()`):** Diterapkan pada daftar pegawai, dashboard, daftar evaluasi, dan laporan untuk mencegah *N+1 Query*.
+- **Soft Deletes:** Diterapkan pada tabel transaksi utama `performance_evaluations` lengkap dengan fitur lihat arsip & restore.
+- **Clean Code:** Seluruh validasi input menggunakan **Form Request Validation** (`app/Http/Requests/`), logika perhitungan skor berbobot & penentuan grade dipisahkan ke **Service Class** (`app/Services/EvaluationService.php`), dan seluruh tampilan menggunakan **Blade Components** (`<x-app-layout>`, `<x-guest-layout>`, `<x-flash-message>`).
+- **Keamanan Aplikasi:** Autentikasi **Laravel Breeze**, pembatasan akses per role via **Middleware** (`RoleMiddleware`), dan proteksi kepemilikan data via **Laravel Policies** (`EmployeePolicy` & `PerformanceEvaluationPolicy`) sehingga pengguna tidak dapat memanipulasi ID pada URL untuk mengakses data orang lain (`403 Forbidden`).
+- **Integritas Data & File:** Menggunakan `DB::transaction()` saat menyimpan data lintas tabel dan **Laravel Storage** (`Storage::disk('public')` + `storage:link`) untuk unggahan foto profil, file SK, dan bukti kinerja.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Kebutuhan Sistem (Prasyarat)
 
-## Code of Conduct
+- **PHP** >= 8.1 (dengan ekstensi standar Laravel: `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`)
+- **Composer** >= 2.x
+- **Node.js** >= 18.x & **NPM**
+- **MySQL** / MariaDB (misalnya via Laragon atau XAMPP)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Panduan Instalasi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. **Clone repositori ini:**
+   ```bash
+   git clone https://github.com/Desta05/sistem-kepegawaian.git
+   cd sistem-kepegawaian
+   ```
 
-## License
+2. **Install dependensi PHP (Composer):**
+   ```bash
+   composer install
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+3. **Install dependensi Frontend & build asset:**
+   ```bash
+   npm install
+   npm run build
+   ```
+
+4. **Salin file konfigurasi `.env` dan generate application key:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *(Di Windows PowerShell dapat menggunakan `copy .env.example .env`)*
+
+5. **Konfigurasi database pada file `.env`:**
+   Pastikan MySQL sudah berjalan, buat database baru bernama `sistem_kepegawaian`, lalu sesuaikan bagian berikut di `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=sistem_kepegawaian
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+6. **Buat symbolic link storage untuk file upload:**
+   ```bash
+   php artisan storage:link
+   ```
+
+7. **Jalankan migrasi dan seeder (data contoh & akun demo):**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+8. **Jalankan server lokal:**
+   ```bash
+   php artisan serve
+   ```
+   Akses aplikasi melalui browser di: `http://127.0.0.1:8000` (atau via virtual host Laragon seperti `http://sistem-kepegawaian.test`).
+
+---
+
+## Akun Login Pengujian (Demo Accounts)
+
+Seeder otomatis membuat akun siap pakai untuk setiap role. Seluruh akun pengujian menggunakan password yang sama: **`password`**.
+
+| Role | Nama | Email | Password | Keterangan |
+| :--- | :--- | :--- | :--- | :--- |
+| **HR** | Rina Kartika (HR) | `hr@kantor.com` | `password` | Akses penuh Master Data, Pegawai, Kriteria, Verifikasi Evaluasi, & Laporan PDF |
+| **Manajer** | Budi Santoso | `manajer@kantor.com` | `password` | Profil Saya, Penilaian Evaluasi Departemen IT, & Laporan PDF Departemen |
+| **Pegawai** | Desta Mufrianto | `pegawai@kantor.com` | `password` | Profil Saya & Pengajuan / Revisi Evaluasi Kinerja (Departemen IT) |
+
+**Akun pegawai tambahan (untuk pengujian isolasi data & policy):**
+- `siti@kantor.com` — Password: `password` (Role: `employee`, Departemen: Keuangan & Akuntansi)
+- `andi@kantor.com` — Password: `password` (Role: `employee`, Departemen: Operasional)
+
+---
+
+## Menjalankan Pengujian Otomatis (Automated Tests)
+
+Aplikasi dilengkapi unit test dan feature test untuk memverifikasi autentikasi, CRUD, transaksi, upload file, perhitungan skor, export PDF, serta proteksi `RoleMiddleware` & `Policy`:
+
+```bash
+php artisan test --filter="SimpegModuleTest|PerformanceEvaluationModuleTest|EvaluationServiceTest"
+```
+
+*(Setelah menjalankan test, jalankan kembali `php artisan migrate:fresh --seed` apabila pengujian menggunakan database lokal yang sama.)*
