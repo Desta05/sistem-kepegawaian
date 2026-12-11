@@ -131,5 +131,7 @@ class DatabaseSeeder extends Seeder
                 'join_date' => $data['join_date'],
             ]);
         }
+
+        $this->call(EvaluationSeeder::class);
     }
 }

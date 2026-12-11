@@ -101,6 +101,34 @@
                     </svg>
                     <span>Data Pegawai</span>
                 </a>
+
+                <div class="px-3 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-teal-200/50">
+                    Evaluasi &amp; Pelaporan
+                </div>
+
+                <a href="{{ route('evaluation-criteria.index') }}"
+                   class="{{ request()->routeIs('evaluation-criteria.*') ? 'sidebar-link-active' : 'sidebar-link' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    <span>Kriteria KPI</span>
+                </a>
+
+                <a href="{{ route('evaluations.index') }}"
+                   class="{{ request()->routeIs('evaluations.index', 'evaluations.show', 'evaluations.create', 'evaluations.edit') ? 'sidebar-link-active' : 'sidebar-link' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>Evaluasi Kinerja</span>
+                </a>
+
+                <a href="{{ route('evaluations.report') }}"
+                   class="{{ request()->routeIs('evaluations.report') ? 'sidebar-link-active' : 'sidebar-link' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Laporan Evaluasi</span>
+                </a>
             @else
                 <div class="px-3 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-teal-200/50">
                     Personal
@@ -113,6 +141,38 @@
                     </svg>
                     <span>Profil Saya</span>
                 </a>
+
+                <div class="px-3 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-teal-200/50">
+                    Evaluasi Kinerja
+                </div>
+
+                <a href="{{ route('evaluations.index') }}"
+                   class="{{ request()->routeIs('evaluations.index', 'evaluations.show', 'evaluations.edit') ? 'sidebar-link-active' : 'sidebar-link' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>{{ $user->isManager() ? 'Evaluasi Departemen' : 'Evaluasi Saya' }}</span>
+                </a>
+
+                @if ($user->isEmployee())
+                    <a href="{{ route('evaluations.create') }}"
+                       class="{{ request()->routeIs('evaluations.create') ? 'sidebar-link-active' : 'sidebar-link' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Ajukan Evaluasi</span>
+                    </a>
+                @endif
+
+                @if ($user->isManager())
+                    <a href="{{ route('evaluations.report') }}"
+                       class="{{ request()->routeIs('evaluations.report') ? 'sidebar-link-active' : 'sidebar-link' }}">
+                        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Laporan Evaluasi</span>
+                    </a>
+                @endif
             @endif
         </nav>
     </div>
